@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>袁沐辰的英语大冒险</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav-bar">
+    <button class="nav-btn" id="navHome" onclick="EA.Audio.sfx.click(); EA.nav.goHome()">🏠 首页</button>
+    <span class="nav-title">🧭 袁沐辰的英语大冒险</span>
+    <div style="display:flex;align-items:center;gap:8px;">
+        <span class="nav-stars">
+            <span class="star-icon">⭐</span>
+            <span id="navStarCount">0</span>
+        </span>
+        <button class="nav-btn music-toggle" id="musicToggle" onclick="EA.Audio.toggleMusic()" title="音乐开关">🔊</button><button class="nav-btn" id="navWrong" onclick="EA.Audio.sfx.click(); EA.nav.goWrong()">📉 错题</button>
+    </div>
+</nav>
+<div class="page-container">
+    <div class="page active" id="pageLevelSelect">
+        <div class="page-header">
+            <h1>🗺️ 选择关卡</h1>
+            <p>完成一关就能解锁下一关，袁沐辰加油小勇士！</p>
+        </div>
+        <div class="level-grid" id="levelGrid"></div>
+        <button class="reset-btn" onclick="if(confirm('确定要清空所有进度重新开始吗？')) EA.reset()">🔄 重新开始</button>
+    </div>
+    <div class="page" id="pageGameBoard">
+        <div class="board-container">
+            <div class="page-header">
+                <h1 id="boardLevelTitle">关卡</h1>
+            </div>
+            <div class="board-wrapper">
+                <div class="board-grid" id="boardGrid"></div>
+            </div>
+            <div class="dice-area">
+                <div class="dice" id="diceDisplay">🎲</div>
+                <button class="dice-btn" id="diceBtn" onclick="EA.Board.rollDice()">🎲 掷骰子</button>
+            </div>
+        </div>
+    </div>
+    <div class="page" id="pageWrongBank">
+        <div class="page-header">
+            <h1>📉 错题库</h1>
+            <p>仔细看看做错的题目，弄懂每个知识点！</p>
+        </div>
+        <div class="wrong-list" id="wrongList"></div>
+    </div>
+</div>
+<div class="question-overlay" id="questionOverlay">
+    <div class="question-modal" id="questionModal">
+        <div class="question-progress" id="questionProgress"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="question-options" id="questionOptions"></div>
+        <div class="question-feedback" id="questionFeedback"></div>
+    </div>
+</div>
+<div class="complete-overlay" id="completeOverlay">
+    <div class="complete-modal">
+        <div class="big-icon">🎉</div>
+        <h2>关卡完成！</h2>
+        <p id="completeLevelName" style="font-weight:600;"></p>
+        <div class="stars-earned" id="completeStars">+3 ⭐</div>
+        <p id="completeMessage">袁沐辰，继续加油，勇往直前！</p>
+        <button class="complete-btn" onclick="EA.Board.goBackToLevelSelect()">返回关卡选择</button>
+        <button class="complete-btn" style="background:linear-gradient(135deg,#fdcb6e,#e17055);margin-top:8px;" onclick="EA.Board.replayLevel()">🔄 再玩一次</button>
+    </div>
+</div>
+<script src="js/storage.js"></script>
+<script src="js/data/knowledge.js"></script>
+<script src="js/data/questions.js"></script>
+<script src="js/data/levels.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game/dice.js"></script>
+<script src="js/game/questionEngine.js"></script>
+<script src="js/game/boardRenderer.js"></script>
+<script src="js/pages/levelSelect.js"></script>
+<script src="js/pages/gameBoard.js"></script>
+<script src="js/pages/wrongBank.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
